@@ -16,7 +16,7 @@ from time import time
 from typing import List
 import unittest
 
-from pymonetdb.exceptions import ProgrammingError
+from pymonetdb.exceptions import ProgrammingError, InterfaceError
 import pymonetdb
 from pymonetdb.sql import monetize
 from tests.util import test_args
@@ -413,7 +413,7 @@ class DatabaseTest(unittest.TestCase):
 
     def test_closecur(self):
         self.cursor.close()
-        self.assertRaises(ProgrammingError, self.cursor.execute, "select * from tables")
+        self.assertRaises(InterfaceError, self.cursor.execute, "select * from tables")
         self.cursor = self.connection.cursor()
 
     def test_customtype(self):

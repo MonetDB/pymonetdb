@@ -155,6 +155,10 @@ class Cursor(object):
             unpacker = '>q'
         self._unpack_int64 = unpacker
 
+    def _check_closed(self):
+        if self.connection is None:
+            self._exception_handler(InterfaceError, "cursor is closed")
+
     def _check_executed(self):
         if not self._executed:
             self._exception_handler(ProgrammingError, "do a execute() first")
@@ -199,7 +203,7 @@ class Cursor(object):
         """
 
         if not self.connection:
-            self._exception_handler(ProgrammingError, "cursor is closed")
+            self._exception_handler(InterfaceError, "cursor is closed")
 
         # clear message history
         self.messages = []
@@ -276,6 +280,7 @@ class Cursor(object):
         """Fetch the next row of a query result set, returning a
         single sequence, or None when no more data is available."""
 
+        self._check_closed()
         self._check_executed()
         if self._query_id is None:
             msg = "query didn't result in a resultset"
@@ -304,6 +309,7 @@ class Cursor(object):
         call to .execute*() did not produce any result set or no
         call was issued yet."""
 
+        self._check_closed()
         self._check_executed()
         if self._query_id is None:
             msg = "query didn't result in a resultset"
@@ -338,6 +344,9 @@ class Cursor(object):
         return self.fetchmany(self.rowcount)
 
     def nextset(self) -> Optional[bool]:
+        if self.connection is None:
+            return None
+
         if not self._next_result_sets:
             self._query_id = None
             self.description = None
