@@ -9,10 +9,10 @@ jobs:
 
   test_tls:
     runs-on: ubuntu-latest
-    container: python:3.11
+    container: python:3.15
     services:
       monetdb:
-        image: "monetdb/dev-builds:Jun2023"
+        image: "monetdb/dev-builds:Dec2025"
         env:
           MDB_DAEMON_PASS: monetdb
           MDB_DB_ADMIN_PASS: monetdb

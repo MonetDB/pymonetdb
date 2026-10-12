@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [ "3.7", "3.14" ]  # oldest and latest supported
+        python-version: [ "3.7", "3.15" ]  # oldest and latest supported
         os: [ ubuntu-22.04, windows-latest, macos-14 ]  # oldest available but old windows runners are scarse
         exclude:
           - python-version: "3.7"
@@ -21,17 +21,19 @@ jobs:
           - python-version: "3.8"
             os: macos-14
           - python-version: "3.8"
-            os: ubuntu-22.04
+            os: ubuntu-24.04
           - python-version: "3.9"
-            os: ubuntu-22.04
+            os: ubuntu-24.04
           - python-version: "3.10"
-            os: ubuntu-22.04
+            os: ubuntu-24.04
           - python-version: "3.11"
-            os: ubuntu-22.04
+            os: ubuntu-24.04
           - python-version: "3.12"
-            os: ubuntu-22.04
+            os: ubuntu-24.04
           - python-version: "3.13"
-            os: ubuntu-22.04
+            os: ubuntu-24.04
+          - python-version: "3.14"
+            os: ubuntu-24.04
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
@@ -41,7 +43,7 @@ jobs:
         id: install-monetdb
         uses: MonetDB/install-monetdb@v0.8
         with:
-          version: Dec2025-SP2    # Can't use the default "Latest" because Homebrew doesn't have it yetZ
+          version: Dec2025-SP2    # Can't use the default "Latest" because Homebrew doesn't have it yet
 
       - name: Install Python
         uses: actions/setup-python@v6
