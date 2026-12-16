@@ -8,7 +8,7 @@ import random
 
 import pymonetdb
 import unittest
-from tests.util import test_args
+from tests.util import have_monetdb_version_at_least, test_args
 
 
 class ConnectionTest(unittest.TestCase):
@@ -18,9 +18,11 @@ class ConnectionTest(unittest.TestCase):
 
     def tearDown(self):
         # all connections must have been closed
-        with self.connect(client_remark='') as conn, conn.cursor() as c:
-            c.execute('SELECT * FROM sys.sessions WHERE remark = %s', [self.dummy_remark])
-            self.assertEqual(0, c.rowcount)
+        remark_available = have_monetdb_version_at_least(11, 51, 0)
+        if remark_available:
+            with self.connect(client_remark='') as conn, conn.cursor() as c:
+                c.execute('SELECT * FROM sys.sessions WHERE remark = %s', [self.dummy_remark])
+                self.assertEqual(0, c.rowcount)
 
     def connect(self, **more_args) -> pymonetdb.Connection:
         args = {'client_remark': self.dummy_remark, **test_args, **more_args}
