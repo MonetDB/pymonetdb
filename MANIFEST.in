@@ -1,1 +1,1 @@
-include README.rst *.py CHANGES LICENSE py.typed
+include README.rst *.py CHANGES.md LICENSE py.typed
