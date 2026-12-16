@@ -70,7 +70,12 @@ class Connection:
         if target.schema:
             quoted = target.schema.replace('"', '""')
             with self.cursor() as c:
-                c.execute("SET SCHEMA " + quoted)
+                c.execute(f'SET SCHEMA "{quoted}"')
+
+        if target.role:
+            quoted = target.role.replace('"', '""')
+            with self.cursor() as c:
+                c.execute(f'SET ROLE "{quoted}"')
 
     def close(self):
         """ Close the connection.

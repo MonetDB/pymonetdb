@@ -67,6 +67,7 @@ def connect(    # noqa C901
         clientkey: Optional[str] = None,
         clientcert: Optional[str] = None,
         schema: Optional[str] = None,
+        role: Optional[str] = None,
         timezone: Optional[int] = None,
         client_info: Optional[bool] = None,
         client_application: Optional[str] = None,
@@ -127,6 +128,8 @@ def connect(    # noqa C901
         this can also be appended to the key file.
     schema : str
         the schema to select after connecting
+    role : str
+        the role to assume after connecting
     timezone : int
         the time zone to use, in minutes east of UTC
     client_info : bool
@@ -183,6 +186,8 @@ def connect(    # noqa C901
         target.clientcert = clientcert
     if schema is not None:
         target.schema = schema
+    if role is not None:
+        target.role = role
     if timezone is not None:
         target.timezone = timezone
     if client_info is not None:

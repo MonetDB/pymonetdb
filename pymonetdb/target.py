@@ -27,7 +27,7 @@ CORE = set(['tls', 'host', 'port', 'database', 'tableschema', 'table'])
 KNOWN = set([
     'tls', 'host', 'port', 'database', 'tableschema', 'table',
     'sock', 'sockdir', 'sockprefix', 'cert', 'certhash', 'clientkey', 'clientcert',
-    'user', 'password', 'language', 'autocommit', 'schema', 'timezone',
+    'user', 'password', 'language', 'autocommit', 'schema', 'role', 'timezone',
     'binary', 'replysize', 'fetchsize', 'maxprefetch',
     'connect_timeout',
     'client_info', 'client_application', 'client_remark',
@@ -68,6 +68,7 @@ _DEFAULTS = dict(
     language="sql",
     autocommit=False,
     schema="",
+    role="",
     timezone=None,
     binary="on",
     replysize=None,
@@ -170,6 +171,7 @@ class Target:
                         'for example, "sql", "mal", "msql", "profiler"')
     autocommit = urlparam('autocommit', 'bool', 'initial value of autocommit')
     schema = urlparam('schema', 'string', 'initial schema')
+    role = urlparam('role', 'string', 'initial role')
     timezone = urlparam('timezone', 'integer',
                         'client time zone as minutes east of UTC')
     binary = urlparam(
